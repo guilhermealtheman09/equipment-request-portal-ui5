@@ -1,0 +1,104 @@
+<mvc:View
+    controllerName="solicitacao.equipamentos.controller.Dashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page showHeader="false" class="labPage">
+        <content>
+            <VBox class="mainArea">
+
+                <HBox class="topBar" alignItems="Center" justifyContent="SpaceBetween">
+                    <HBox alignItems="Center">
+                        <Text text="LAB2DEV" class="brandText"/>
+                        <Text text="Portal de Solicitação de Equipamentos" class="topTitle"/>
+                    </HBox>
+
+                    <HBox alignItems="Center">
+                        <Button icon="sap-icon://action-settings" tooltip="Configurações" class="iconBtn" press="onIrConfiguracoes"/>
+                        <Avatar initials="GA" class="userAvatar"/>
+                        <VBox>
+                            <Text text="Guilherme" class="userName"/>
+                            <Text text="Colaborador" class="userRole"/>
+                        </VBox>
+                    </HBox>
+                </HBox>
+
+                <VBox class="heroModern">
+                    <Text text="LAB2DEV · SAP UI5 / FIORI" class="heroTag"/>
+                    <Title text="Solicitação e Aprovação de Equipamentos" class="heroTitle"/>
+                    <Text
+                        text="Aplicação corporativa para colaboradores registrarem solicitações de equipamentos e gestores analisarem pedidos com controle de status, histórico e rastreabilidade."
+                        class="heroSubtitle"/>
+
+                    <HBox class="heroActions" wrap="Wrap">
+                        <Button icon="sap-icon://add" text="Nova Solicitação" type="Emphasized" press="onIrNova"/>
+                        <Button icon="sap-icon://list" text="Lista de Solicitações" class="outlineBtn" press="onIrLista"/>
+                        <Button icon="sap-icon://approvals" text="Aprovação do Gestor" class="outlineBtn" press="onIrAprovacao"/>
+                    </HBox>
+                </VBox>
+
+                <Title text="Visão Geral" class="sectionTitle"/>
+
+                <HBox class="kpiGrid" wrap="Wrap">
+                    <VBox class="kpiCard blueCard">
+                        <core:Icon src="sap-icon://request" class="kpiIcon"/>
+                        <Text text="Total de Solicitações" class="kpiLabel"/>
+                        <Text text="Registros criados" class="kpiSub"/>
+                        <Text text="{= ${solicitacoes>/solicitacoes}.length }" class="kpiValue"/>
+                    </VBox>
+
+                    <VBox class="kpiCard orangeCard">
+                        <core:Icon src="sap-icon://pending" class="kpiIcon"/>
+                        <Text text="Pendentes" class="kpiLabel"/>
+                        <Text text="Aguardando análise" class="kpiSub"/>
+                        <Text text="{path:'solicitacoes>/solicitacoes', formatter: '.contarPendentes'}" class="kpiValue"/>
+                    </VBox>
+
+                    <VBox class="kpiCard greenCard">
+                        <core:Icon src="sap-icon://accept" class="kpiIcon"/>
+                        <Text text="Aprovadas" class="kpiLabel"/>
+                        <Text text="Aceitas pelo gestor" class="kpiSub"/>
+                        <Text text="{path:'solicitacoes>/solicitacoes', formatter: '.contarAprovadas'}" class="kpiValue"/>
+                    </VBox>
+
+                    <VBox class="kpiCard redCard">
+                        <core:Icon src="sap-icon://decline" class="kpiIcon"/>
+                        <Text text="Rejeitadas" class="kpiLabel"/>
+                        <Text text="Recusadas pelo gestor" class="kpiSub"/>
+                        <Text text="{path:'solicitacoes>/solicitacoes', formatter: '.contarRejeitadas'}" class="kpiValue"/>
+                    </VBox>
+                </HBox>
+
+                <HBox class="bottomGrid" wrap="Wrap">
+                    <VBox class="panelCard recentPanel">
+                        <HBox justifyContent="SpaceBetween" alignItems="Center">
+                            <Title text="Últimas Solicitações" class="panelTitle"/>
+                            <Button text="Ver todas" class="smallOutlineBtn" press="onIrLista"/>
+                        </HBox>
+
+                        <Table items="{solicitacoes>/solicitacoes}" class="modernTable">
+                            <columns>
+                                <Column><Text text="Número"/></Column>
+                                <Column><Text text="Colaborador"/></Column>
+                                <Column><Text text="Equipamento"/></Column>
+                                <Column><Text text="Status"/></Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <Text text="{solicitacoes>numero}"/>
+                                        <Text text="{solicitacoes>colaborador}"/>
+                                        <Text text="{solicitacoes>equipamento}"/>
+                                        <ObjectStatus text="{solicitacoes>status}" state="{path:'solicitacoes>status', formatter: '.formatarStatus'}"/>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </VBox>
+                </HBox>
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

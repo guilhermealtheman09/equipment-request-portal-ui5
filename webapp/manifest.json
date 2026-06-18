@@ -1,0 +1,100 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "solicitacao.equipamentos",
+    "type": "application",
+    "title": "Solicitação de Equipamentos"
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "solicitacao.equipamentos.view.App",
+      "type": "XML",
+      "id": "App"
+    },
+    "dependencies": {
+      "libs": {
+        "sap.m": {},
+        "sap.ui.layout": {},
+        "sap.ui.core": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "type": "View",
+        "viewType": "XML",
+        "path": "solicitacao.equipamentos.view",
+        "controlId": "app",
+        "controlAggregation": "pages",
+        "async": true
+      },
+      "routes": [
+        {
+          "pattern": "",
+          "name": "Dashboard",
+          "target": "Dashboard"
+        },
+        {
+          "pattern": "lista",
+          "name": "Lista",
+          "target": "Lista"
+        },
+        {
+          "pattern": "nova",
+          "name": "NovaSolicitacao",
+          "target": "NovaSolicitacao"
+        },
+        {
+          "pattern": "detalhes/{id}",
+          "name": "Detalhes",
+          "target": "Detalhes"
+        },
+        {
+          "pattern": "aprovacao",
+          "name": "Aprovacao",
+          "target": "Aprovacao"
+        },
+        {
+          "pattern": "configuracoes",
+          "name": "Configuracoes",
+          "target": "Configuracoes"
+        }
+      ],
+      "targets": {
+        "Dashboard": {
+          "viewName": "Dashboard"
+        },
+        "Lista": {
+          "viewName": "Lista"
+        },
+        "NovaSolicitacao": {
+          "viewName": "NovaSolicitacao"
+        },
+        "Detalhes": {
+          "viewName": "Detalhes"
+        },
+        "Aprovacao": {
+          "viewName": "Aprovacao"
+        },
+        "Configuracoes": {
+          "viewName": "Configuracoes"
+        }
+      }
+    }
+  }
+}

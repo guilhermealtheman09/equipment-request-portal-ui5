@@ -1,0 +1,147 @@
+<mvc:View
+    controllerName="solicitacao.equipamentos.controller.Configuracoes"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page showHeader="false" class="labPage">
+        <content>
+            <VBox class="mainArea">
+
+                <HBox class="topBar" alignItems="Center" justifyContent="SpaceBetween">
+                    <HBox alignItems="Center">
+                        <Button icon="sap-icon://nav-back" class="iconBtn" press="onVoltar"/>
+                        <Text text="LAB2DEV" class="brandText"/>
+                        <Text text="Configurações do Portal" class="topTitle"/>
+                    </HBox>
+
+                    <HBox alignItems="Center">
+                        <Avatar initials="GA" class="userAvatar"/>
+                        <VBox>
+                            <Text text="Guilherme" class="userName"/>
+                            <Text text="Administrador" class="userRole"/>
+                        </VBox>
+                    </HBox>
+                </HBox>
+
+                <VBox class="settingsHeader">
+                    <core:Icon src="sap-icon://action-settings" class="settingsBigIcon"/>
+                    <Title text="Configurações" class="settingsTitle"/>
+                    <Text text="Gerencie as preferências visuais e operacionais da aplicação." class="settingsSubtitle"/>
+                </VBox>
+
+                <HBox class="settingsGrid" wrap="Wrap">
+
+                    <VBox class="settingsCard">
+                        <core:Icon src="sap-icon://palette" class="settingsCardIcon blueIcon"/>
+                        <Title text="Aparência" class="settingsCardTitle"/>
+                        <Text text="Personalize o tema e o modo de exibição da aplicação." class="settingsCardSub"/>
+
+                        <HBox class="settingRow" justifyContent="SpaceBetween" alignItems="Center">
+                            <VBox>
+                                <Text text="Modo claro" class="settingTitle"/>
+                                <Text text="Alterna entre tema escuro e claro." class="settingDescription"/>
+                            </VBox>
+                            <Switch change="onToggleTheme"/>
+                        </HBox>
+
+                        <HBox class="settingRow" justifyContent="SpaceBetween" alignItems="Center">
+                            <VBox>
+                                <Text text="Modo compacto" class="settingTitle"/>
+                                <Text text="Reduz espaçamentos para telas menores." class="settingDescription"/>
+                            </VBox>
+                            <Switch change="onToggleCompact"/>
+                        </HBox>
+                    </VBox>
+
+                    <VBox class="settingsCard">
+                        <core:Icon src="sap-icon://dashboard" class="settingsCardIcon cyanIcon"/>
+                        <Title text="Dashboard" class="settingsCardTitle"/>
+                        <Text text="Configure como os indicadores são exibidos na tela inicial." class="settingsCardSub"/>
+
+                        <HBox class="settingRow" justifyContent="SpaceBetween" alignItems="Center">
+                            <VBox>
+                                <Text text="Exibir cards de status" class="settingTitle"/>
+                                <Text text="Mostra total, pendentes, aprovadas e rejeitadas." class="settingDescription"/>
+                            </VBox>
+                            <Switch state="true" change="onToggleCards"/>
+                        </HBox>
+
+                        <HBox class="settingRow" justifyContent="SpaceBetween" alignItems="Center">
+                            <VBox>
+                                <Text text="Atualização automática" class="settingTitle"/>
+                                <Text text="Simulação de atualização dos dados." class="settingDescription"/>
+                            </VBox>
+                            <Switch/>
+                        </HBox>
+                    </VBox>
+
+                    <VBox class="settingsCard">
+                        <core:Icon src="sap-icon://bell" class="settingsCardIcon orangeIcon"/>
+                        <Title text="Notificações" class="settingsCardTitle"/>
+                        <Text text="Controle alertas sobre solicitações pendentes e decisões." class="settingsCardSub"/>
+
+                        <HBox class="settingRow" justifyContent="SpaceBetween" alignItems="Center">
+                            <VBox>
+                                <Text text="Alertas do gestor" class="settingTitle"/>
+                                <Text text="Avisar quando houver solicitação pendente." class="settingDescription"/>
+                            </VBox>
+                            <Switch state="true" change="onToggleNotificacoes"/>
+                        </HBox>
+
+                        <HBox class="settingRow" justifyContent="SpaceBetween" alignItems="Center">
+                            <VBox>
+                                <Text text="Resumo diário" class="settingTitle"/>
+                                <Text text="Enviar resumo das solicitações do dia." class="settingDescription"/>
+                            </VBox>
+                            <Switch/>
+                        </HBox>
+                    </VBox>
+
+                    <VBox class="settingsCard">
+                        <core:Icon src="sap-icon://employee" class="settingsCardIcon greenIcon"/>
+                        <Title text="Perfil" class="settingsCardTitle"/>
+                        <Text text="Informações do usuário logado na aplicação." class="settingsCardSub"/>
+
+                        <VBox class="profileBox">
+                            <Text text="Usuário: Guilherme" class="settingTitle"/>
+                            <Text text="Perfil: Administrador" class="settingDescription"/>
+                            <Text text="Área: Tecnologia / SAP UI5" class="settingDescription"/>
+                            <Text text="Empresa: LAB2DEV" class="settingDescription"/>
+                        </VBox>
+                    </VBox>
+
+                    <VBox class="settingsCard wideSettingsCard">
+                        <core:Icon src="sap-icon://hint" class="settingsCardIcon purpleIcon"/>
+                        <Title text="Informações da Aplicação" class="settingsCardTitle"/>
+                        <Text text="Portal desenvolvido em SAP UI5/Fiori para solicitação e aprovação de equipamentos." class="settingsCardSub"/>
+
+                        <HBox class="infoGrid" wrap="Wrap">
+                            <VBox class="infoBox">
+                                <Text text="Tecnologia" class="infoLabel"/>
+                                <Text text="SAP UI5 / Fiori" class="infoValue"/>
+                            </VBox>
+
+                            <VBox class="infoBox">
+                                <Text text="Ambiente" class="infoLabel"/>
+                                <Text text="Mock Local" class="infoValue"/>
+                            </VBox>
+
+                            <VBox class="infoBox">
+                                <Text text="Versão" class="infoLabel"/>
+                                <Text text="1.0.0" class="infoValue"/>
+                            </VBox>
+
+                            <VBox class="infoBox">
+                                <Text text="Status" class="infoLabel"/>
+                                <Text text="Online" class="infoValue statusOnline"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+
+                </HBox>
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

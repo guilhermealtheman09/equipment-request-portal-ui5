@@ -1,0 +1,39 @@
+<mvc:View
+    controllerName="solicitacao.equipamentos.controller.Aprovacao"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page title="Aprovação de Solicitações" showNavButton="true" navButtonPress="onVoltar">
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <MessageStrip text="Apenas solicitações pendentes podem ser aprovadas ou rejeitadas." type="Information" class="sapUiSmallMarginBottom" />
+
+                <Table id="tabelaPendentes" items="{solicitacoes>/solicitacoes}">
+                    <columns>
+                        <Column><Text text="Número" /></Column>
+                        <Column><Text text="Colaborador" /></Column>
+                        <Column><Text text="Equipamento" /></Column>
+                        <Column><Text text="Qtd." /></Column>
+                        <Column><Text text="Status" /></Column>
+                        <Column><Text text="Ações" /></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem visible="{path:'solicitacoes>status', formatter: '.mostrarPendentes'}">
+                            <cells>
+                                <Text text="{solicitacoes>numero}" />
+                                <Text text="{solicitacoes>colaborador}" />
+                                <Text text="{solicitacoes>equipamento}" />
+                                <Text text="{solicitacoes>quantidade}" />
+                                <ObjectStatus text="{solicitacoes>status}" state="Warning" />
+                                <HBox>
+                                    <Button text="Aprovar" type="Accept" press="onAprovar" class="sapUiTinyMarginEnd" />
+                                    <Button text="Rejeitar" type="Reject" press="onRejeitar" />
+                                </HBox>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

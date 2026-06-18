@@ -1,0 +1,56 @@
+<mvc:View
+    controllerName="solicitacao.equipamentos.controller.Detalhes"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page title="Detalhes da Solicitação" showNavButton="true" navButtonPress="onVoltar">
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <ObjectHeader title="{solicitacoes>numero}" intro="{solicitacoes>colaborador}">
+                    <statuses>
+                        <ObjectStatus text="{solicitacoes>status}" state="{path:'solicitacoes>status', formatter: '.formatarStatus'}" />
+                    </statuses>
+                </ObjectHeader>
+
+                <Panel headerText="Dados do Solicitante" class="sapUiSmallMarginTop">
+                    <content>
+                        <VBox>
+                            <Text text="Nome: {solicitacoes>colaborador}" />
+                            <Text text="E-mail: {solicitacoes>email}" />
+                            <Text text="Departamento: {solicitacoes>departamento}" />
+                        </VBox>
+                    </content>
+                </Panel>
+
+                <Panel headerText="Dados do Equipamento" class="sapUiSmallMarginTop">
+                    <content>
+                        <VBox>
+                            <Text text="Equipamento: {solicitacoes>equipamento}" />
+                            <Text text="Quantidade: {solicitacoes>quantidade}" />
+                            <Text text="Justificativa: {solicitacoes>justificativa}" />
+                        </VBox>
+                    </content>
+                </Panel>
+
+                <Panel headerText="Aprovação" class="sapUiSmallMarginTop">
+                    <content>
+                        <VBox>
+                            <Text text="Observação do Gestor: {solicitacoes>observacaoGestor}" />
+                            <Text text="Data da Decisão: {solicitacoes>dataDecisao}" />
+                        </VBox>
+                    </content>
+                </Panel>
+
+                <Panel headerText="Histórico" class="sapUiSmallMarginTop">
+                    <content>
+                        <List items="{solicitacoes>historico}">
+                            <items>
+                                <StandardListItem title="{solicitacoes>}" />
+                            </items>
+                        </List>
+                    </content>
+                </Panel>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

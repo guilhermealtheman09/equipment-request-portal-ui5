@@ -1,0 +1,40 @@
+<mvc:View
+    controllerName="solicitacao.equipamentos.controller.NovaSolicitacao"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m">
+
+    <Page title="Nova Solicitação" showNavButton="true" navButtonPress="onVoltar">
+        <content>
+            <VBox class="sapUiMediumMargin formulario">
+                <Label text="Colaborador" required="true" />
+                <Input id="inputColaborador" placeholder="Nome do colaborador" />
+
+                <Label text="E-mail Corporativo" required="true" />
+                <Input id="inputEmail" placeholder="email@empresa.com" type="Email" />
+
+                <Label text="Departamento" required="true" />
+                <Input id="inputDepartamento" placeholder="Ex: TI" />
+
+                <Label text="Equipamento" required="true" />
+                <Select id="selectEquipamento" width="100%">
+                    <items>
+                        <core:Item key="Notebook" text="Notebook" />
+                        <core:Item key="Monitor" text="Monitor" />
+                        <core:Item key="Mouse" text="Mouse" />
+                        <core:Item key="Teclado" text="Teclado" />
+                        <core:Item key="Headset" text="Headset" />
+                    </items>
+                </Select>
+
+                <Label text="Quantidade" required="true" />
+                <Input id="inputQuantidade" type="Number" placeholder="Quantidade" />
+
+                <Label text="Justificativa" required="true" />
+                <TextArea id="inputJustificativa" rows="5" placeholder="Informe o motivo da solicitação" />
+
+                <Button text="Criar Solicitação" type="Emphasized" class="sapUiSmallMarginTop" press="onCriarSolicitacao" />
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>
