@@ -7,9 +7,16 @@
     <Page title="Lista de Solicitações" showNavButton="true" navButtonPress="onVoltar">
         <content>
             <VBox class="sapUiMediumMargin">
-                <SearchField id="searchSolicitacoes" placeholder="Pesquisar por colaborador, equipamento ou número" liveChange="onAplicarFiltros" width="100%" />
+                <SearchField
+                    id="searchSolicitacoes"
+                    placeholder="Pesquisar por colaborador, equipamento ou número"
+                    liveChange="onAplicarFiltros"
+                    width="100%" />
 
-                <Select id="selectStatus" change="onAplicarFiltros" class="sapUiSmallMarginTop sapUiSmallMarginBottom">
+                <Select
+                    id="selectStatus"
+                    change="onAplicarFiltros"
+                    class="sapUiSmallMarginTop sapUiSmallMarginBottom">
                     <items>
                         <core:Item key="TODOS" text="Todos" />
                         <core:Item key="PENDENTE" text="Pendente" />
@@ -18,7 +25,7 @@
                     </items>
                 </Select>
 
-                <Table id="tabelaSolicitacoes" items="{solicitacoes>/solicitacoes}">
+                <Table id="tabelaSolicitacoes" items="{/Solicitacoes}">
                     <columns>
                         <Column><Text text="Número" /></Column>
                         <Column><Text text="Colaborador" /></Column>
@@ -26,14 +33,15 @@
                         <Column><Text text="Equipamento" /></Column>
                         <Column><Text text="Status" /></Column>
                     </columns>
+
                     <items>
                         <ColumnListItem type="Navigation" press="onAbrirDetalhes">
                             <cells>
-                                <Text text="{solicitacoes>numero}" />
-                                <Text text="{solicitacoes>colaborador}" />
-                                <Text text="{solicitacoes>departamento}" />
-                                <Text text="{solicitacoes>equipamento}" />
-                                <ObjectStatus text="{solicitacoes>status}" state="{path:'solicitacoes>status', formatter: '.formatarStatus'}" />
+                                <Text text="{numero}" />
+                                <Text text="{colaborador}" />
+                                <Text text="{departamento}" />
+                                <Text text="{equipamento}" />
+                                <ObjectStatus text="{status}" state="{path:'status', formatter: '.formatarStatus'}" />
                             </cells>
                         </ColumnListItem>
                     </items>

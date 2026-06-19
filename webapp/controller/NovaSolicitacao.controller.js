@@ -6,11 +6,14 @@ sap.ui.define([
     "use strict";
 
     return Controller.extend("solicitacao.equipamentos.controller.NovaSolicitacao", {
-        onVoltar: function () { this.getOwnerComponent().getRouter().navTo("Dashboard"); },
+
+        onVoltar: function () {
+            this.getOwnerComponent().getRouter().navTo("Dashboard");
+        },
 
         onCriarSolicitacao: function () {
-            var oModel = this.getOwnerComponent().getModel("solicitacoes");
-            var aSolicitacoes = oModel.getProperty("/solicitacoes");
+            var oModel = this.getOwnerComponent().getModel();
+
             var sColaborador = this.byId("inputColaborador").getValue().trim();
             var sEmail = this.byId("inputEmail").getValue().trim();
             var sDepartamento = this.byId("inputDepartamento").getValue().trim();
@@ -28,11 +31,10 @@ sap.ui.define([
                 return;
             }
 
-            var iNovoId = aSolicitacoes.length ? Math.max.apply(null, aSolicitacoes.map(function (item) { return item.id; })) + 1 : 1;
             var sDataAtual = new Date().toISOString().split("T")[0];
+
             var oNovaSolicitacao = {
-                id: iNovoId,
-                numero: "SOL-" + String(iNovoId).padStart(3, "0"),
+                numero: "SOL-" + Date.now(),
                 dataCriacao: sDataAtual,
                 ultimaAtualizacao: sDataAtual,
                 colaborador: sColaborador,
@@ -43,14 +45,17 @@ sap.ui.define([
                 justificativa: sJustificativa,
                 status: "PENDENTE",
                 observacaoGestor: "",
-                dataDecisao: "",
-                historico: ["Solicitação criada com status PENDENTE."]
+                dataDecisao: null
             };
 
-            aSolicitacoes.push(oNovaSolicitacao);
-            oModel.setProperty("/solicitacoes", aSolicitacoes);
-            MessageToast.show("Solicitação criada com sucesso!");
-            this.getOwnerComponent().getRouter().navTo("Lista");
+            var oListBinding = oModel.bindList("/Solicitacoes");
+
+            oListBinding.create(oNovaSolicitacao).created().then(function () {
+                MessageToast.show("Solicitação criada com sucesso!");
+                this.getOwnerComponent().getRouter().navTo("Lista");
+            }.bind(this)).catch(function () {
+                MessageBox.error("Erro ao criar solicitação no backend.");
+            });
         }
     });
 });
