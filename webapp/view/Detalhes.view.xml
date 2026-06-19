@@ -6,18 +6,18 @@
     <Page title="Detalhes da Solicitação" showNavButton="true" navButtonPress="onVoltar">
         <content>
             <VBox class="sapUiMediumMargin">
-                <ObjectHeader title="{solicitacoes>numero}" intro="{solicitacoes>colaborador}">
+                <ObjectHeader title="{numero}" intro="{colaborador}">
                     <statuses>
-                        <ObjectStatus text="{solicitacoes>status}" state="{path:'solicitacoes>status', formatter: '.formatarStatus'}" />
+                        <ObjectStatus text="{status}" state="{path:'status', formatter: '.formatarStatus'}" />
                     </statuses>
                 </ObjectHeader>
 
                 <Panel headerText="Dados do Solicitante" class="sapUiSmallMarginTop">
                     <content>
                         <VBox>
-                            <Text text="Nome: {solicitacoes>colaborador}" />
-                            <Text text="E-mail: {solicitacoes>email}" />
-                            <Text text="Departamento: {solicitacoes>departamento}" />
+                            <Text text="Nome: {colaborador}" />
+                            <Text text="E-mail: {email}" />
+                            <Text text="Departamento: {departamento}" />
                         </VBox>
                     </content>
                 </Panel>
@@ -25,9 +25,9 @@
                 <Panel headerText="Dados do Equipamento" class="sapUiSmallMarginTop">
                     <content>
                         <VBox>
-                            <Text text="Equipamento: {solicitacoes>equipamento}" />
-                            <Text text="Quantidade: {solicitacoes>quantidade}" />
-                            <Text text="Justificativa: {solicitacoes>justificativa}" />
+                            <Text text="Equipamento: {equipamento}" />
+                            <Text text="Quantidade: {quantidade}" />
+                            <Text text="Justificativa: {justificativa}" />
                         </VBox>
                     </content>
                 </Panel>
@@ -35,19 +35,9 @@
                 <Panel headerText="Aprovação" class="sapUiSmallMarginTop">
                     <content>
                         <VBox>
-                            <Text text="Observação do Gestor: {solicitacoes>observacaoGestor}" />
-                            <Text text="Data da Decisão: {solicitacoes>dataDecisao}" />
+                            <Text text="Observação do Gestor: {observacaoGestor}" />
+                            <Text text="Data da Decisão: {dataDecisao}" />
                         </VBox>
-                    </content>
-                </Panel>
-
-                <Panel headerText="Histórico" class="sapUiSmallMarginTop">
-                    <content>
-                        <List items="{solicitacoes>historico}">
-                            <items>
-                                <StandardListItem title="{solicitacoes>}" />
-                            </items>
-                        </List>
                     </content>
                 </Panel>
             </VBox>

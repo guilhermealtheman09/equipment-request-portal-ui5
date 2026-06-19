@@ -3,7 +3,16 @@
   "sap.app": {
     "id": "solicitacao.equipamentos",
     "type": "application",
-    "title": "Solicitação de Equipamentos"
+    "title": "Solicitação de Equipamentos",
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/equipment/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    }
   },
   "sap.ui": {
     "technology": "UI5",
@@ -24,6 +33,19 @@
         "sap.m": {},
         "sap.ui.layout": {},
         "sap.ui.core": {}
+      }
+    },
+    "models": {
+      "": {
+        "dataSource": "mainService",
+        "type": "sap.ui.model.odata.v4.ODataModel",
+        "settings": {
+          "synchronizationMode": "None",
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "groupId": "$auto",
+          "updateGroupId": "$auto"
+        }
       }
     },
     "resources": {
